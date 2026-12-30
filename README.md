@@ -1,3 +1,5 @@
+> **已停用**：儀器管理已併入「大群專案管理」（https://focushvac-pm.vercel.app/instruments）。這個網址只負責轉址，舊資料保留在 Supabase 供查閱、不再開放修改。
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

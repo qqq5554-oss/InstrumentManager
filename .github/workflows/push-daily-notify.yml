@@ -1,8 +1,7 @@
 name: Daily Push Notify
 
 on:
-  schedule:
-    - cron: '0 8 * * *'  # 每天 16:00 台灣時間（UTC+8）掃描逾期與預約衝突
+  # 已停用每日排程：儀器管理已併入大群專案管理，逾期與預約提醒改由新系統發送
   workflow_dispatch:       # 允許手動觸發測試
 
 jobs:

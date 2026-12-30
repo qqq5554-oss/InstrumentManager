@@ -29,21 +29,8 @@ self.addEventListener('push', event => {
   event.waitUntil(self.registration.showNotification(title, options))
 })
 
+// 系統已併入「大群專案管理」：點到以前留下的通知，一律開新的儀器頁面
 self.addEventListener('notificationclick', event => {
   event.notification.close()
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/InstrumentManager/'
-
-  event.waitUntil((async () => {
-    const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
-    // App 已開著 → 聚焦並通知它切換頁面
-    for (const client of clientList) {
-      if ('focus' in client) {
-        await client.focus()
-        client.postMessage({ type: 'navigate', url: targetUrl })
-        return
-      }
-    }
-    // App 沒開 → 直接開到指定頁
-    if (self.clients.openWindow) return self.clients.openWindow(targetUrl)
-  })())
+  event.waitUntil(self.clients.openWindow('https://focushvac-pm.vercel.app/instruments'))
 })
