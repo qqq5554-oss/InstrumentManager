@@ -64,7 +64,7 @@ export default function NotificationsTab() {
   const fetchAll = async () => {
     const [{ data: settingRows }, { data: emps }, { data: subs }] = await Promise.all([
       supabase.from('notification_settings').select('*'),
-      supabase.from('employees').select('*').order('role').order('name'),
+      supabase.from('employees').select('id, name, role, department, active, username, created_at').order('role').order('name'),
       supabase.from('push_subscriptions').select('employee_id'),
     ])
 

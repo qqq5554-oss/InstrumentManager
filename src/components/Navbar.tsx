@@ -168,7 +168,7 @@ function ChangePasswordModal({ employee, onClose, onSaved }: {
     setSaving(true)
     const { error: err } = await supabase.from('employees').update({ password: newPw }).eq('id', employee.id)
     if (err) { setError('儲存失敗：' + err.message); setSaving(false); return }
-    onSaved({ ...employee, password: newPw })
+    onSaved(employee)
   }
 
   return (
